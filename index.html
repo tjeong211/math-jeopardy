@@ -37,10 +37,11 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0;c
 .menu{padding:clamp(22px,3vw,36px) max(5vw,16px) 48px;max-width:1100px;margin:0 auto;box-sizing:content-box}
 .step{margin-bottom:28px}
 .step h2{font-size:24px;margin-bottom:12px}
-.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .unit,.lvl{background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--wc);text-align:start;padding:16px 20px}
+.unit{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
 .unit b{display:block;font-size:28px;color:var(--blue-ink);line-height:1.1}
-.unit span{display:block;font-size:18px;font-weight:600}
+.unit span{display:block;font-size:18px;font-weight:600;line-height:1.3;margin-top:2px}
 .unit small,.lvl small{display:block;font-size:14px;color:var(--mute);margin-top:4px;line-height:1.4}
 .levels{display:flex;flex-wrap:wrap;gap:14px}.lvl{flex:1 1 220px}
 .lvl b{display:block;font-size:24px;color:var(--blue-ink)}
@@ -108,7 +109,6 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0;c
     <button class="lvl" type="button" data-l="h" aria-pressed="false"><b>Honors</b><small>Challenge: more steps, explain why, work backward</small></button>
   </div></div>
   <button class="go" id="go" type="button">Start game</button>
-  <p class="older">Units 1–3 review games: <a href="https://claude.ai/artifact/JtrZVgmGjXFoivnmJxHSCe">Regular</a> · <a href="https://claude.ai/artifact/M2WuY9uaqgC2dnpZUMT81D">Honors</a></p>
 </section>
 </div>
 <div id="game" hidden>
@@ -150,10 +150,11 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0;c
     <div class="row award" id="award"></div>
   </div>
 </div>
-<script src="themes/themes.js"></script>
+<script src="https://tjeong211.github.io/class-hub/themes/themes.js"></script>
+<script>if(typeof THEMES==='undefined'){window.HUB_ART='';document.write('<script src="themes/themes.js"><\/script>')}else window.HUB_ART='https://tjeong211.github.io/class-hub/'</script>
 <script src="data/games.js"></script>
 <script>
-/* Monthly theme: same colours and stickers as the Class Hub (themes/themes.js is a copy of the Class Hub's file). */
+/* Monthly theme: same colours and stickers as the Class Hub. The Class Hub's own themes.js and stickers are used when the Class Hub site can be reached; themes/ and doodles/ here are the backup copies. */
 {
 const PAPER='#FBF5EA';
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -179,7 +180,7 @@ if(TH&&Array.isArray(TH.colors)&&TH.colors.length===6&&TH.colors.every(ok)){
  set('--wc',`0 12px 24px -16px light-dark(${mixC(c3,'#000000',.15)}, #000000), 0 3px 0 -1px light-dark(${mixC(c4,PAPER,.45)}, ${mixC(c3,dBg,.82)})`);
  set('--blob1',`light-dark(${c5}c0, ${mixC(c5,dBg,.55)}66)`);
  set('--blob2',`light-dark(${c4}55, ${mixC(c4,dBg,.55)}44)`);
- const pic=(id,f)=>{const el=document.getElementById(id);if(el&&/^[a-z0-9][a-z0-9-]*\.png$/.test(f||''))el.innerHTML=`<img class="stk" src="doodles/${f}" alt="" onerror="this.remove()">`};
+ const pic=(id,f)=>{const el=document.getElementById(id);if(el&&/^[a-z0-9][a-z0-9-]*\.png$/.test(f||''))el.innerHTML=`<img class="stk" src="${window.HUB_ART||''}doodles/${f}" alt="" data-f="${f}">`;const im=el.firstChild;im.onerror=()=>{if(window.HUB_ART&&!im.dataset.local){im.dataset.local=1;im.src='doodles/'+f}else im.remove()}};
  pic('heroPic',TH.scene&&TH.scene[0]);pic('topPic',TH.doodles&&TH.doodles[0]);
 }
 }
@@ -265,7 +266,7 @@ $('bReset').onclick=()=>{if(!armed){armed=true;$('bReset').textContent='Tap agai
 document.addEventListener('keydown',e=>{if(!$('ov').classList.contains('on'))return;
   if(e.key==='Escape')close($('clue').classList.contains('shown'));
   else if(e.key===' '&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('clue').classList.add('shown')}});
-let pu=UNITS[0].id,pl='r';
+let pu=UNITS[UNITS.length-1].id,pl='r';
 function drawMenu(){
   $('units').innerHTML=UNITS.map(u=>`<button class="unit" type="button" data-u="${u.id}" aria-pressed="${u.id===pu}"><b>Unit ${u.n}</b><span>${esc(u.name)}</span><small>${esc(u.topics)}</small></button>`).join('');
   document.querySelectorAll('.lvl').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===pl));
