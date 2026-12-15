@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Math 6 Jeopardy</title>
-<meta name="claude:search" content="A classroom Jeopardy-style quiz game for 6th grade math. Pick a unit and a level (Regular or Honors), then play on a board of point tiles with team scores, a timer, Daily Double and Final Jeopardy.">
+<meta name="claude:search" content="A classroom Jeopardy-style quiz game for 6th grade math. Pick a unit and a level (Beginner, Intermediate or Expert), then play on a board of point tiles with team scores, a timer, Daily Double and Final Jeopardy.">
 <link rel="stylesheet" href="css/fonts.css">
 <style>
 /* Same look as the Class Hub: cream paper, monthly pastel palette (themes/themes.js), Fredoka titles, Lexend body.
@@ -43,7 +43,7 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0;c
 .unit b{display:block;font-size:28px;color:var(--blue-ink);line-height:1.1}
 .unit span{display:block;font-size:18px;font-weight:600;line-height:1.3;margin-top:2px}
 .unit small,.lvl small{display:block;font-size:14px;color:var(--mute);margin-top:4px;line-height:1.4}
-.levels{display:flex;flex-wrap:wrap;gap:14px}.lvl{flex:1 1 220px}
+.levels{display:flex;flex-wrap:wrap;gap:14px}.lvl{flex:1 1 200px}.lvl:disabled{opacity:.5;cursor:not-allowed}
 .lvl b{display:block;font-size:24px;color:var(--blue-ink)}
 .unit[aria-pressed=true],.lvl[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .unit[aria-pressed=true] *,.lvl[aria-pressed=true] *{color:#fff}
@@ -105,8 +105,9 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0;c
 <section class="menu" id="menu">
   <div class="step"><h2>1. Choose a unit</h2><div class="units" id="units"></div></div>
   <div class="step"><h2>2. Choose a level</h2><div class="levels" id="levels">
-    <button class="lvl" type="button" data-l="r" aria-pressed="true"><b>Regular</b><small>Core practice, one or two steps</small></button>
-    <button class="lvl" type="button" data-l="h" aria-pressed="false"><b>Honors</b><small>Challenge: more steps, explain why, work backward</small></button>
+    <button class="lvl" type="button" data-l="b" aria-pressed="false"><b>Beginner</b><small>Warm-up: small numbers, one step</small></button>
+    <button class="lvl" type="button" data-l="r" aria-pressed="true"><b>Intermediate</b><small>Core practice, one or two steps</small></button>
+    <button class="lvl" type="button" data-l="h" aria-pressed="false"><b>Expert</b><small>Challenge: more steps, explain why, work backward</small></button>
   </div></div>
   <button class="go" id="go" type="button">Start game</button>
 </section>
@@ -267,9 +268,12 @@ document.addEventListener('keydown',e=>{if(!$('ov').classList.contains('on'))ret
   if(e.key==='Escape')close($('clue').classList.contains('shown'));
   else if(e.key===' '&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('clue').classList.add('shown')}});
 let pu=UNITS[UNITS.length-1].id,pl='r';
+const gid=(u,l)=>u+(l==='r'?'':l);
 function drawMenu(){
   $('units').innerHTML=UNITS.map(u=>`<button class="unit" type="button" data-u="${u.id}" aria-pressed="${u.id===pu}"><b>Unit ${u.n}</b><span>${esc(u.name)}</span><small>${esc(u.topics)}</small></button>`).join('');
-  document.querySelectorAll('.lvl').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===pl));
+  if(!GAMES[gid(pu,pl)])pl='r';
+  document.querySelectorAll('.lvl').forEach(b=>{const ok=!!GAMES[gid(pu,b.dataset.l)];b.disabled=!ok;b.setAttribute('aria-pressed',ok&&b.dataset.l===pl);
+    if(!b.dataset.t)b.dataset.t=b.querySelector('small').textContent;b.querySelector('small').textContent=ok?b.dataset.t:'Coming soon'});
 }
 function start(id){
   G=GAMES[id];if(!G)return showMenu();
@@ -280,10 +284,10 @@ function start(id){
   $('menuWrap').hidden=true;$('game').hidden=false;drawBoard();drawPods();window.scrollTo(0,0);
 }
 function showMenu(){close(false);$('game').hidden=true;$('menuWrap').hidden=false;document.title='Math 6 Jeopardy';drawMenu()}
-function route(){const h=location.hash.slice(1);if(GAMES[h]){pu=h.replace(/h$/,'');pl=h.endsWith('h')?'h':'r';start(h)}else showMenu()}
+function route(){const h=location.hash.slice(1);if(GAMES[h]){const m=h.match(/^(u\d+)([bh]?)$/);pu=m?m[1]:h;pl=m&&m[2]||'r';start(h)}else showMenu()}
 $('units').addEventListener('click',e=>{const b=e.target.closest('.unit');if(!b)return;pu=b.dataset.u;drawMenu()});
 $('levels').addEventListener('click',e=>{const b=e.target.closest('.lvl');if(!b)return;pl=b.dataset.l;drawMenu()});
-$('go').onclick=()=>{const id=pu+(pl==='h'?'h':'');if(location.hash==='#'+id)start(id);else location.hash=id};
+$('go').onclick=()=>{const id=gid(pu,pl);if(location.hash==='#'+id)start(id);else location.hash=id};
 $('bMenu').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);showMenu()};
 window.addEventListener('hashchange',route);
 route();

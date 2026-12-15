@@ -1,5 +1,6 @@
 /* Math 6 Jeopardy questions.
- UNITS: the unit cards on the start screen. id = game id of the Regular game (Honors = id + "h").
+ UNITS: the unit cards on the start screen. id = game id of the Intermediate game.
+ Levels: Beginner = id + "b", Intermediate = id, Expert = id + "h". A level with no game shows "Coming soon".
  GAMES: one entry per game. Each game has 6 categories x 7 questions (100-700 points).
  A question is ["question", "answer", "how to solve it"]. Fractions like 3/4 and 2 1/2 are drawn as fractions automatically.
  key = where the browser saves scores for that game; do not change it once the game is in use. */
@@ -38,7 +39,7 @@ const UNITS = [
 
 const GAMES = {
 
-"u1": { title: "Math 6 Unit 1 Jeopardy", sub: "Unit 1 review · Area and Surface Area", key: "m6jeop-u1-v1",
+"u1": { title: "Math 6 Unit 1 Intermediate Jeopardy", sub: "Intermediate · Unit 1: Area and Surface Area", key: "m6jeop-u1-v1",
  cats: [
   { name: "Area on a Grid", qs: [
    ["Each grid square is 1 unit². A rectangle covers 4 rows of 5 squares. What is its area?", "20 units²", "4 rows × 5 squares = 20"],
@@ -97,7 +98,7 @@ const GAMES = {
  ],
  final: ["A wall is 12 ft wide and 8 ft tall. It has a window 3 ft by 4 ft. One can of paint covers 40 ft². How many cans do you need to paint the wall?", "3 cans", "Wall: 12 × 8 = 96. Window: 3 × 4 = 12. 96 − 12 = 84 ft². 84 ÷ 40 = 2.1, so 2 cans are not enough: 3 cans"] },
 
-"u1h": { title: "Math 6 Unit 1 Honors Jeopardy", sub: "Honors challenge · Unit 1: Area and Surface Area", key: "m6jeop-u1h-v1",
+"u1h": { title: "Math 6 Unit 1 Expert Jeopardy", sub: "Expert · Unit 1: Area and Surface Area", key: "m6jeop-u1h-v1",
  cats: [
   { name: "Area on a Grid", qs: [
    ["A shape covers 12 whole squares and 9 half squares. What is its area?", "16.5 units²", "9 halves = 4.5 wholes. 12 + 4.5 = 16.5"],
@@ -156,7 +157,7 @@ const GAMES = {
  ],
  final: ["A gift box is 10 in by 8 in by 4 in. Your wrapping paper is 20 in by 18 in. Is it enough to cover the box? How much is left over?", "Yes · 56 in² left", "Box: 2 × 80 + 2 × 40 + 2 × 32 = 304 in². Paper: 20 × 18 = 360 in². 360 − 304 = 56"] },
 
-"u2": { title: "Math 6 Unit 2 Jeopardy", sub: "Unit 2 review · Ratios", key: "m6jeop-u2-v1",
+"u2": { title: "Math 6 Unit 2 Intermediate Jeopardy", sub: "Intermediate · Unit 2: Ratios", key: "m6jeop-u2-v1",
  cats: [
   { name: "Ratios", qs: [
    ["There are 4 cats and 7 dogs. What is the ratio of cats to dogs?", "4 : 7", "Cats come first because the question says cats to dogs."],
@@ -215,7 +216,7 @@ const GAMES = {
  ],
  final: ["Trail mix uses 3 cups of oats for every 2 cups of raisins. You make 25 cups of trail mix. How many cups of oats do you need?", "15 cups of oats", "3 + 2 = 5 boxes. 25 ÷ 5 = 5 per box. Oats: 3 × 5 = 15"] },
 
-"u2h": { title: "Math 6 Unit 2 Honors Jeopardy", sub: "Honors challenge · Unit 2: Ratios", key: "m6jeop-u2h-v1",
+"u2h": { title: "Math 6 Unit 2 Expert Jeopardy", sub: "Expert · Unit 2: Ratios", key: "m6jeop-u2h-v1",
  cats: [
   { name: "Ratios", qs: [
    ["48 students: 20 walk to school and the rest ride. What is the ratio of walkers to riders in simplest form?", "5 : 7", "Riders: 48 − 20 = 28. 20 : 28, divide by 4 = 5 : 7"],
@@ -274,7 +275,7 @@ const GAMES = {
  ],
  final: ["Club A meets every 6 days. Club B meets every 8 days. Both met today. In the next 120 days, how many more times will they meet on the same day?", "5 times", "LCM of 6 and 8 is 24. They meet together on days 24, 48, 72, 96 and 120: 5 times"] },
 
-"u3": { title: "Math 6 Unit 3 Jeopardy", sub: "Unit 3 review · Rates and Percents", key: "m6jeop-u3-v1",
+"u3": { title: "Math 6 Unit 3 Intermediate Jeopardy", sub: "Intermediate · Unit 3: Rates and Percents", key: "m6jeop-u3-v1",
  cats: [
   { name: "Converting Measurements", qs: [
    ["3 feet = ? inches", "36 inches", "Big → small: multiply. 3 × 12 = 36"],
@@ -333,7 +334,7 @@ const GAMES = {
  ],
  final: ["4 juice boxes cost $3. How much do 10 juice boxes cost? Then the store takes 20% off. What is the sale price?", "$7.50, then $6.00 on sale", "3 ÷ 4 = $0.75 each. 0.75 × 10 = 7.50. 20% of 7.50 = 1.50. 7.50 − 1.50 = 6.00"] },
 
-"u3h": { title: "Math 6 Unit 3 Honors Jeopardy", sub: "Honors challenge · Unit 3: Rates and Percents", key: "m6jeop-u3h-v1",
+"u3h": { title: "Math 6 Unit 3 Expert Jeopardy", sub: "Expert · Unit 3: Rates and Percents", key: "m6jeop-u3h-v1",
  cats: [
   { name: "Converting Measurements", qs: [
    ["5 1/2 feet = ? inches", "66 inches", "5.5 × 12 = 66"],
@@ -392,7 +393,7 @@ const GAMES = {
  ],
  final: ["A car goes 165 miles in 2.75 hours. At that speed, how long does a 420-mile trip take? The car gets 30 miles per gallon and gas is $4.20 a gallon. How much does the gas for the trip cost?", "7 hours · $58.80", "165 ÷ 2.75 = 60 mph. 420 ÷ 60 = 7 hours. 420 ÷ 30 = 14 gallons. 14 × 4.20 = 58.80"] },
 
-"u4": { title: "Math 6 Unit 4 Jeopardy", sub: "Unit 4 review · Dividing Fractions", key: "m6jeop-u4-v1",
+"u4": { title: "Math 6 Unit 4 Intermediate Jeopardy", sub: "Intermediate · Unit 4: Dividing Fractions", key: "m6jeop-u4-v1",
  cats: [
   { name: "Division Meanings", qs: [
    ["In 15 ÷ 3 = 5, which number is the quotient?", "5", "dividend ÷ divisor = quotient, so 15 ÷ 3 = 5"],
@@ -451,7 +452,7 @@ const GAMES = {
  ],
  final: ["A fish tank is 2 ft long and 1 1/2 ft wide. Its volume is 6 ft³. How tall is the tank? Then you fill it with a bucket that holds 1/2 ft³. How many buckets do you need?", "2 ft tall · 12 buckets", "Base: 2 × 3/2 = 3. Height: 6 ÷ 3 = 2. Buckets: 6 ÷ 1/2 = 6 × 2 = 12"] },
 
-"u4h": { title: "Math 6 Unit 4 Honors Jeopardy", sub: "Honors challenge · Unit 4: Dividing Fractions", key: "m6jeop-u4h-v1",
+"u4h": { title: "Math 6 Unit 4 Expert Jeopardy", sub: "Expert · Unit 4: Dividing Fractions", key: "m6jeop-u4h-v1",
  cats: [
   { name: "Division Meanings", qs: [
    ["How many 1/4s are in 3 1/2?", "14", "3 1/2 ÷ 1/4 = 7/2 × 4 = 28/2 = 14"],
@@ -510,7 +511,66 @@ const GAMES = {
  ],
  final: ["A box is 2 1/2 ft long, 1 1/2 ft wide and 2 ft tall. How many cubes with 1/2-ft edges fit inside?", "60 cubes", "Volume: 5/2 × 3/2 × 2 = 15/2 ft³. One cube: 1/8 ft³. 15/2 ÷ 1/8 = 60. Check by edges: 5 × 3 × 4 = 60"] },
 
-"u5": { title: "Math 6 Unit 5 Jeopardy", sub: "Unit 5 review · Decimal Arithmetic", key: "m6jeop-u5-v1",
+"u5b": { title: "Math 6 Unit 5 Beginner Jeopardy", sub: "Beginner · Unit 5: Decimal Arithmetic", key: "m6jeop-u5b-v1",
+ cats: [
+  { name: "Add & Subtract Decimals", qs: [
+   ["0.2 + 0.5 = ?", "0.7", "Line up the points: 0.2 + 0.5 = 0.7"],
+   ["0.9 − 0.4 = ?", "0.5", "Line up the points: 0.9 − 0.4 = 0.5"],
+   ["1.5 + 2.3 = ?", "3.8", "Line up the points: 1.5 + 2.3 = 3.8"],
+   ["3.6 − 1.2 = ?", "2.4", "Line up the points: 3.6 − 1.2 = 2.4"],
+   ["1.25 + 2.5 = ?", "3.75", "1.25 + 2.50 = 3.75. Fill the empty place with a zero."],
+   ["5 − 1.5 = ?", "3.5", "5.0 − 1.5 = 3.5"],
+   ["A snack costs $1.50 and a drink costs $2.25. What is the total?", "$3.75", "1.50 + 2.25 = 3.75"],
+  ]},
+  { name: "Multiplying Decimals", qs: [
+   ["0.2 × 3 = ?", "0.6", "2 × 3 = 6. 1 decimal place → 0.6"],
+   ["0.5 × 4 = ?", "2", "5 × 4 = 20. 1 decimal place → 2.0 = 2"],
+   ["1.2 × 3 = ?", "3.6", "12 × 3 = 36. 1 decimal place → 3.6"],
+   ["0.1 × 0.5 = ?", "0.05", "1 × 5 = 5. 2 decimal places → 0.05"],
+   ["2.5 × 2 = ?", "5", "25 × 2 = 50. 1 decimal place → 5.0 = 5"],
+   ["0.3 × 0.3 = ?", "0.09", "3 × 3 = 9. 2 decimal places → 0.09"],
+   ["One pen costs $0.75. How much do 4 pens cost?", "$3", "75 × 4 = 300. 2 decimal places → 3.00 = 3"],
+  ]},
+  { name: "Long Division", qs: [
+   ["48 ÷ 4 = ?", "12", "4 ÷ 4 = 1, bring down 8: 8 ÷ 4 = 2. Check: 12 × 4 = 48"],
+   ["63 ÷ 3 = ?", "21", "6 ÷ 3 = 2, bring down 3: 3 ÷ 3 = 1. Check: 21 × 3 = 63"],
+   ["75 ÷ 5 = ?", "15", "7 ÷ 5 = 1 R2, bring down 5: 25 ÷ 5 = 5. Check: 15 × 5 = 75"],
+   ["72 ÷ 6 = ?", "12", "7 ÷ 6 = 1 R1, bring down 2: 12 ÷ 6 = 2. Check: 12 × 6 = 72"],
+   ["128 ÷ 4 = ?", "32", "12 ÷ 4 = 3, bring down 8: 8 ÷ 4 = 2. Check: 32 × 4 = 128"],
+   ["25 ÷ 4 = ?", "6 R1", "4 × 6 = 24, 25 − 24 = 1. Check: 6 × 4 + 1 = 25"],
+   ["6 kids share 90 stickers equally. How many stickers does each kid get?", "15 stickers", "90 ÷ 6 = 15. Check: 15 × 6 = 90"],
+  ]},
+  { name: "Dividing Decimals", qs: [
+   ["0.8 ÷ 2 = ?", "0.4", "8 ÷ 2 = 4. Put the point straight up → 0.4"],
+   ["4.5 ÷ 5 = ?", "0.9", "45 ÷ 5 = 9. Point straight up → 0.9"],
+   ["3.6 ÷ 3 = ?", "1.2", "36 ÷ 3 = 12. Point straight up → 1.2"],
+   ["1.2 ÷ 0.2 = ?", "6", "Move both points 1 place: 12 ÷ 2 = 6"],
+   ["3.5 ÷ 0.5 = ?", "7", "Move both points 1 place: 35 ÷ 5 = 7"],
+   ["0.9 ÷ 0.3 = ?", "3", "Move both points 1 place: 9 ÷ 3 = 3"],
+   ["3 friends share $7.50 equally. How much does each friend get?", "$2.50", "7.50 ÷ 3 = 2.50"],
+  ]},
+  { name: "Distributive Property", qs: [
+   ["2(3 + 4) = ?", "14", "2 × 3 + 2 × 4 = 6 + 8 = 14"],
+   ["What is the GCF of 6 and 9?", "3", "Factors of 6: 1, 2, 3, 6. Factors of 9: 1, 3, 9. Greatest shared: 3"],
+   ["What is the GCF of 10 and 15?", "5", "Factors of 10: 1, 2, 5, 10. Factors of 15: 1, 3, 5, 15. Greatest shared: 5"],
+   ["Use the distributive property: 4(5 + 1) = ?", "24", "4 × 5 + 4 × 1 = 20 + 4 = 24"],
+   ["Rewrite 6 + 8 as GCF(__ + __).", "2(3 + 4)", "GCF of 6 and 8 is 2. 6 ÷ 2 = 3, 8 ÷ 2 = 4. Check: 2 × 7 = 14"],
+   ["Rewrite 12 + 18 as GCF(__ + __).", "6(2 + 3)", "GCF is 6. 12 ÷ 6 = 2, 18 ÷ 6 = 3. Check: 6 × 5 = 30"],
+   ["Use the distributive property to find 3 × 24.", "72", "3(20 + 4) = 60 + 12 = 72"],
+  ]},
+  { name: "Word Problems", qs: [
+   ["A red ribbon is 2.5 m long. A blue ribbon is 1.5 m long. What is their total length?", "4 m", "2.5 + 1.5 = 4.0 = 4"],
+   ["You have $5. You spend $3.25. How much is left?", "$1.75", "5.00 − 3.25 = 1.75"],
+   ["A juice box costs $0.50. How much do 6 juice boxes cost?", "$3", "0.5 × 6 = 3.0 = 3"],
+   ["4.8 L of water is poured equally into 4 bottles. How much is in each bottle?", "1.2 L", "48 ÷ 4 = 12. Point straight up → 1.2"],
+   ["A notebook costs $2.40. A pencil costs $0.60. How much more does the notebook cost?", "$1.80", "2.40 − 0.60 = 1.80"],
+   ["Each bag holds 0.5 kg of rice. How many bags do you need for 3 kg?", "6 bags", "Move both points 1 place: 30 ÷ 5 = 6"],
+   ["You have 12 pencils and 8 erasers. You make groups that are all the same, with nothing left over. What is the greatest number of groups? What goes in each group?", "4 groups · 3 pencils and 2 erasers each", "GCF of 12 and 8 is 4. 12 ÷ 4 = 3, 8 ÷ 4 = 2"],
+  ]},
+ ],
+ final: ["Maya buys 3 notebooks for $1.25 each. She pays with a $5 bill. How much change does she get?", "$1.25", "1.25 × 3 = 3.75. Then 5.00 − 3.75 = 1.25"] },
+
+"u5": { title: "Math 6 Unit 5 Intermediate Jeopardy", sub: "Intermediate · Unit 5: Decimal Arithmetic", key: "m6jeop-u5-v1",
  cats: [
   { name: "Add & Subtract Decimals", qs: [
    ["2.4 + 1.3 = ?", "3.7", "Line up the points: 2.4 + 1.3 = 3.7"],
@@ -569,7 +629,7 @@ const GAMES = {
  ],
  final: ["A track is 0.4 km around. Lena runs 7 laps. Mo runs 3.2 km. Who runs farther, and by how much?", "Mo · 0.4 km farther", "Lena: 0.4 × 7 = 2.8 km. Mo: 3.2 km. 3.2 − 2.8 = 0.4 km"] },
 
-"u5h": { title: "Math 6 Unit 5 Honors Jeopardy", sub: "Honors challenge · Unit 5: Decimal Arithmetic", key: "m6jeop-u5h-v1",
+"u5h": { title: "Math 6 Unit 5 Expert Jeopardy", sub: "Expert · Unit 5: Decimal Arithmetic", key: "m6jeop-u5h-v1",
  cats: [
   { name: "Add & Subtract Decimals", qs: [
    ["14.07 + 6.9 = ?", "20.97", "14.07 + 6.90 = 20.97"],
