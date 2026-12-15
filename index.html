@@ -76,6 +76,26 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0;c
 .adj{display:flex;gap:6px;justify-content:center;margin-top:4px}
 .adj button{background:var(--soft);border:1.5px solid var(--line);padding:0 12px;font-weight:600;font-size:14px}
 
+/* question pictures (data/pictures.js) */
+.fig{margin:14px auto 0;display:flex;justify-content:center}.fig:empty{display:none}
+.fig svg{max-width:100%;height:auto;max-height:40vh;overflow:visible}
+.fig .f1{fill:color-mix(in srgb,var(--blue) 22%,var(--card))}.fig .f2{fill:var(--wash)}.fig .f3{fill:color-mix(in srgb,var(--blue) 40%,var(--card))}.fig .f9{fill:var(--bg)}
+.fig .sh{stroke:var(--ink);stroke-width:3;stroke-linejoin:round}.fig .f0{fill:none}
+.fig .gr{stroke:color-mix(in srgb,var(--ink) 18%,transparent);stroke-width:1.5}
+.fig .ds{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:8 6}
+.fig .ra{fill:none;stroke:var(--ink);stroke-width:2}
+.fig text{font:600 24px Lexend,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+.objs{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center;text-align:start;font-size:clamp(18px,2.2vw,24px);font-weight:600}
+.objs span{display:flex;flex-wrap:wrap;gap:4px;font-size:clamp(28px,4vw,44px);line-height:1.15}.objs span i{font-style:normal}.objs span b{width:18px}
+.tape{display:grid;grid-template-columns:auto auto auto;gap:8px 12px;align-items:center;font-size:clamp(18px,2.2vw,24px);font-weight:600}
+.tape .bx{display:flex}.tape .bx i{flex:none;font-style:normal;width:clamp(44px,6vw,66px);height:clamp(40px,5vw,54px);border:3px solid var(--ink);margin-left:-3px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 22%,var(--card))}
+.tape .bx.r1 i{background:var(--wash)}.tape .bx.r2 i{background:color-mix(in srgb,var(--blue) 40%,var(--card))}.tape .bx b{white-space:nowrap}
+.tape .tot{grid-column:3;grid-row:1/span var(--n);align-self:stretch;display:flex;align-items:center;gap:10px}
+.tape .tot span{align-self:stretch;width:16px;border:3px solid var(--ink);border-left:0;border-radius:0 14px 14px 0}.tape .tot b{white-space:nowrap}
+.tape .note{grid-column:1/-1;color:var(--mute)}
+.rtab{border-collapse:collapse;font-size:clamp(20px,2.4vw,28px);font-weight:600}
+.rtab td,.rtab th{border:3px solid var(--ink);padding:6px 18px;min-width:64px;background:var(--card)}
+.rtab th{background:var(--wash);text-align:start}.rtab .qm{color:var(--blue-ink);background:color-mix(in srgb,var(--blue) 18%,var(--card))}
 /* clue card */
 .ov{position:fixed;inset:0;background:color-mix(in srgb,#2e2822 78%,transparent);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
 .ov.on{display:flex}
@@ -141,6 +161,7 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0;c
   <div class="clue" id="clue">
     <div class="dd">Daily Double!</div>
     <div class="meta" id="meta"></div>
+    <div class="fig" id="fig"></div>
     <div class="q" id="q"></div>
     <div class="ans" id="ans"></div>
     <div class="row">
@@ -154,6 +175,7 @@ button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0;c
 <script src="https://tjeong211.github.io/class-hub/themes/themes.js"></script>
 <script>if(typeof THEMES==='undefined'){window.HUB_ART='';document.write('<script src="themes/themes.js"><\/script>')}else window.HUB_ART='https://tjeong211.github.io/class-hub/'</script>
 <script src="data/games.js"></script>
+<script src="data/pictures.js"></script>
 <script>
 /* Monthly theme: same colours and stickers as the Class Hub. The Class Hub's own themes.js and stickers are used when the Class Hub site can be reached; themes/ and doodles/ here are the backup copies. */
 {
@@ -188,7 +210,7 @@ if(TH&&Array.isArray(TH.colors)&&TH.colors.length===6&&TH.colors.every(ok)){
 </script>
 <script>
 {
-let G,CATS,FINAL,KEY,N,VALS,st;
+let G,GID,CATS,FINAL,KEY,N,VALS,st;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fr=s=>esc(s).replace(/(\d+ )?(\d+)\/(\d+)/g,(m,w,a,b)=>`<span class="mx">${w||''}<span class="frac"><span>${a}</span><span>${b}</span></span></span>`);
@@ -220,6 +242,28 @@ const SOUNDS={
 function ring(){try{if(!actx)return;(SOUNDS[snd]||SOUNDS.bell)(actx.currentTime)}catch(e){}}
 const fmt=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
 function stopT(){clearInterval(timer);timer=null;document.querySelectorAll('.bTime').forEach(b=>{b.textContent=fmt(+b.dataset.s);b.classList.remove('run','done')})}
+
+/* Draws a question picture from data/pictures.js as SVG/HTML. */
+function pic(s){
+  if(!s)return'';
+  if(s.t==='objs')return`<div class="objs">${s.r.map(r=>{let h='';for(let k=1;k<r.length;k+=2)h+=`<i>${r[k]}</i>`.repeat(r[k+1])+(k+2<r.length?'<b></b>':'');return`<div>${esc(r[0])}</div><span>${h}</span>`}).join('')}</div>`;
+  if(s.t==='table')return`<table class="rtab">${s.r.map(r=>`<tr>${r[0]!==''?`<th>${esc(r[0])}</th>`:''}${r.slice(1).map(v=>`<td${v==='?'?' class="qm"':''}>${esc(String(v))}</td>`).join('')}</tr>`).join('')}</table>`;
+  if(s.t==='tape'){let h='';s.r.forEach((r,k)=>{const tx=r[2]||[];h+=`<div style="grid-row:${k+1};grid-column:1">${esc(r[0])}</div><div class="bx r${k%3}" style="grid-row:${k+1};grid-column:2">${Array.from({length:r[1]},(_,j)=>`<i>${esc(tx[j]||'')}</i>`).join('')}${r[3]?`<b style="margin-left:12px;align-self:center">${esc(r[3])}</b>`:''}</div>`});
+    if(s.tot)h+=`<div class="tot" style="--n:${s.r.length}"><span></span><b>total ${esc(s.tot)}</b></div>`;if(s.note)h+=`<div class="note">${esc(s.note)}</div>`;return`<div class="tape">${h}</div>`}
+  const all=[];s.s.forEach(([p])=>all.push(...p));(s.d||[]).forEach(p=>all.push(...p));
+  let x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0])),y0=Math.min(...all.map(p=>p[1])),y1=Math.max(...all.map(p=>p[1]));
+  if(s.g){x0=Math.floor(x0)-1;x1=Math.ceil(x1)+1;y0=Math.floor(y0)-1;y1=Math.ceil(y1)+1}
+  const W=x1-x0||1,H=y1-y0||1,k=Math.min(560/W,280/H,s.g?46:1e9),pad=s.g?0:60,pw=W*k+2*pad,ph=H*k+2*pad;
+  const X=x=>(pad+(x-x0)*k).toFixed(1),Y=y=>(pad+(y1-y)*k).toFixed(1),pts=p=>p.map(q=>X(q[0])+','+Y(q[1])).join(' ');
+  let g='';
+  if(s.g){for(let x=x0;x<=x1;x++)g+=`<line class="gr" x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}"/>`;for(let y=y0;y<=y1;y++)g+=`<line class="gr" x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}"/>`}
+  s.s.forEach(([p,f])=>g+=`<polygon class="sh f${f}" points="${pts(p)}"/>`);
+  (s.d||[]).forEach(p=>g+=`<polyline class="ds" points="${pts(p)}"/>`);
+  (s.r||[]).forEach(([x,y,a,b])=>{const px=+X(x),py=+Y(y),m=14;g+=`<polyline class="ra" points="${px+a*m},${py} ${px+a*m},${py-b*m} ${px},${py-b*m}"/>`});
+  (s.l||[]).forEach(([x,y,t,d])=>{let px=+X(x),py=+Y(y),a='middle';if(d==='b')py+=30;else if(d==='t')py-=12;else if(d==='l'){px-=10;a='end';py+=7}else if(d==='r'){px+=10;a='start';py+=7}else py+=7;
+    g+=`<text x="${px}" y="${py}" text-anchor="${a}">${esc(t)}</text>`});
+  return`<svg viewBox="0 0 ${pw.toFixed(0)} ${ph.toFixed(0)}" width="${pw.toFixed(0)}" role="img" aria-label="picture for the question">${g}</svg>`;
+}
 function open(i){
   const fin=i==='F',c=fin?null:CATS[Math.floor(i/N)],r=fin?0:i%N,item=fin?FINAL:c.qs[r];
   const dd=!fin&&i===st.dd,val=fin?0:VALS[r]*(dd?2:1);
@@ -227,6 +271,7 @@ function open(i){
   $('clue').className='clue'+(dd?' isdd':'');
   $('meta').textContent=fin?'Final Jeopardy · teams wager before seeing it':`${c.name} · ${val}${dd?' (double points)':''}`;
   $('q').innerHTML=fr(item[0]);
+  {const P=(typeof PICS!=='undefined'&&PICS[GID])||{};$('fig').innerHTML=pic(P[fin?'F':Math.floor(i/N)+'.'+r]);}
   $('ans').innerHTML=fr(item[1])+`<small>${fr(item[2])}</small>`;
   $('award').innerHTML=fin
    ?st.teams.map((t,k)=>`<button class="ok" type="button" data-k="${k}" data-w="1">${esc(t.n)} ✓</button><button class="no" type="button" data-k="${k}" data-w="-1">${esc(t.n)} ✗</button>`).join('')+'<p>Final: you will be asked for each team’s wager.</p>'
@@ -276,7 +321,7 @@ function drawMenu(){
     if(!b.dataset.t)b.dataset.t=b.querySelector('small').textContent;b.querySelector('small').textContent=ok?b.dataset.t:'Coming soon'});
 }
 function start(id){
-  G=GAMES[id];if(!G)return showMenu();
+  G=GAMES[id];if(!G)return showMenu();GID=id;
   CATS=G.cats;FINAL=G.final;KEY=G.key;N=CATS[0].qs.length;VALS=CATS[0].qs.map((_,k)=>(k+1)*100);
   st=null;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!st||!st.teams||!Array.isArray(st.used))st=fresh();
